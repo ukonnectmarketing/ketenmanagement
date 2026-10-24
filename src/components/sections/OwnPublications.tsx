@@ -24,7 +24,7 @@ const PUBLICATIONS = [
           ineengeslagen om &lsquo;samen&rsquo; meer waarde te creëren dan &lsquo;alleen&rsquo;
           mogelijk was. In bijgaande{" "}
           <a
-            href="https://ketensamenwerking.blog/wp-content/uploads/2022/09/Artikel-Ketensamenwerking-Organisatie-Modellen-MN-2019.pdf"
+            href="https://kennishub-ketensamenwerking.nl/wp-content/uploads/2022/09/Artikel-Ketensamenwerking-Organisatie-Modellen-MN-2019.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold text-navy underline decoration-orange decoration-2 underline-offset-2 hover:text-orange"
@@ -127,7 +127,7 @@ const PUBLICATIONS = [
         <p>
           In het nevenstaande{" "}
           <a
-            href="https://ketensamenwerking.blog/kenmerken-van-ketensamenwerking-in-de-bouw/"
+            href="https://kennishub-ketensamenwerking.nl/kenmerken-van-ketensamenwerking-in-de-bouw/"
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold text-navy underline decoration-orange decoration-2 underline-offset-2 hover:text-orange"

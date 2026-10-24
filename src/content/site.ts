@@ -28,7 +28,7 @@ export const SITE = {
   person: "dr.ing. Marcel Noordhuis",
   email: "info@ketensamenwerking.nl",
   linkedin: "https://www.linkedin.com/company/ketensamenwerking-interim-advies",
-  blog: "https://ketensamenwerking.blog/",
+  blog: "https://kennishub-ketensamenwerking.nl/",
   website: "https://www.ketensamenwerking.nl/",
 };
 

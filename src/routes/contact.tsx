@@ -110,7 +110,7 @@ function ContactPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <BookOpen className="h-4 w-4" aria-hidden /> ketensamenwerking.blog
+                      <BookOpen className="h-4 w-4" aria-hidden /> kennishub-ketensamenwerking.nl
                     </a>
                   </dd>
                 </div>

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, GraduationCap, CheckCircle2 } from "lucide-react";
+import { ArrowRight, BookOpen, GraduationCap, CheckCircle2 } from "lucide-react";
 import heroImage from "@/assets/Marcel.png";
+import { SITE } from "@/content/site";
 
 export function Hero() {
   const [expanded, setExpanded] = useState(false);
@@ -109,6 +110,15 @@ export function Hero() {
             >
               Lees publicaties
             </Link>
+            <a
+              href={SITE.blog}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-md border border-navy/20 bg-white px-5 py-3 text-sm font-semibold text-navy-deep transition-colors hover:border-navy"
+            >
+              <BookOpen className="h-4 w-4" aria-hidden />
+              Kennishub
+            </a>
           </div>
         </div>
 

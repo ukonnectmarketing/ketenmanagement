@@ -83,7 +83,7 @@ export function SiteFooter() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 hover:text-white"
               >
-                <BookOpen className="h-4 w-4" aria-hidden /> ketensamenwerking.blog
+                <BookOpen className="h-4 w-4" aria-hidden /> kennishub-ketensamenwerking.nl
               </a>
             </li>
           </ul>
