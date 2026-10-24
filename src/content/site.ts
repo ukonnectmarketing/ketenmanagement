@@ -30,6 +30,7 @@ export const SITE = {
   linkedin: "https://www.linkedin.com/company/ketensamenwerking-interim-advies",
   blog: "https://kennishub-ketensamenwerking.nl/",
   website: "https://www.ketensamenwerking.nl/",
+  platform: "https://platform-ketensamenwerking.nl/",
 };
 
 // SociableKIT "LinkedIn Page Posts" iframe widget (sociablekit.com).

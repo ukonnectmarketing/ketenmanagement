@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, GraduationCap, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Globe, GraduationCap, CheckCircle2 } from "lucide-react";
 import heroImage from "@/assets/Marcel.png";
 import { SITE } from "@/content/site";
 
@@ -90,35 +90,54 @@ export function Hero() {
               />
             </button>
           </div>
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 rounded-md bg-orange px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-orange/90"
-            >
-              Plan een kennismaking
-              <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
-            <Link
-              to="/diensten"
-              className="inline-flex items-center gap-2 rounded-md border border-navy/20 bg-white px-5 py-3 text-sm font-semibold text-navy-deep transition-colors hover:border-navy"
-            >
-              Bekijk diensten
-            </Link>
-            <Link
-              to="/publicaties"
-              className="inline-flex items-center gap-2 px-2 py-3 text-sm font-semibold text-navy-deep underline decoration-orange decoration-2 underline-offset-[6px] hover:decoration-navy"
-            >
-              Lees publicaties
-            </Link>
-            <a
-              href={SITE.blog}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-md border border-navy/20 bg-white px-5 py-3 text-sm font-semibold text-navy-deep transition-colors hover:border-navy"
-            >
-              <BookOpen className="h-4 w-4" aria-hidden />
-              Kennishub
-            </a>
+          <div className="mt-9 flex flex-col items-start gap-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 rounded-md bg-orange px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-orange/90"
+              >
+                Plan een kennismaking
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+              <Link
+                to="/diensten"
+                className="inline-flex items-center gap-2 rounded-md border border-navy/20 bg-white px-5 py-3 text-sm font-semibold text-navy-deep transition-colors hover:border-navy"
+              >
+                Bekijk diensten
+              </Link>
+              <Link
+                to="/publicaties"
+                className="inline-flex items-center gap-2 px-2 py-3 text-sm font-semibold text-navy-deep underline decoration-orange decoration-2 underline-offset-[6px] hover:decoration-navy"
+              >
+                Lees publicaties
+              </Link>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-hairline pt-4">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-soft">
+                Ook van ons
+              </span>
+              <a
+                href={SITE.blog}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-navy-deep/75 transition-colors hover:text-orange"
+              >
+                <Globe className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                Kennishub
+                <ArrowUpRight className="h-3 w-3 shrink-0 opacity-50" aria-hidden />
+              </a>
+              <span className="hidden h-3 w-px bg-hairline sm:block" aria-hidden="true" />
+              <a
+                href={SITE.platform}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-navy-deep/75 transition-colors hover:text-orange"
+              >
+                <Globe className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                Platform
+                <ArrowUpRight className="h-3 w-3 shrink-0 opacity-50" aria-hidden />
+              </a>
+            </div>
           </div>
         </div>
 
