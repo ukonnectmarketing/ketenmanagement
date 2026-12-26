@@ -28,7 +28,7 @@ function ContactPage() {
   return (
     <SiteShell>
       <section className="border-b border-hairline bg-surface">
-        <div className="container-x py-16 md:py-24">
+        <div className="container-x py-12 md:py-20">
           <SectionLabel>Contact</SectionLabel>
           <h1 className="heading-rule mt-5 font-display text-4xl font-semibold text-navy-deep md:text-5xl">
             Plan een kennismaking
@@ -101,7 +101,7 @@ function ContactPage() {
                 </div>
                 <div>
                   <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-soft">
-                    Kennisblog
+                    Kennishub
                   </dt>
                   <dd className="mt-1">
                     <a

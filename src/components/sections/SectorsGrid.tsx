@@ -10,7 +10,7 @@ export function SectorsGrid({
 } = {}) {
   return (
     <section className="bg-surface">
-      <div className="container-x py-20 md:py-28">
+      <div className="container-x section-y">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionLabel>Opdrachtgevers</SectionLabel>
@@ -24,11 +24,14 @@ export function SectorsGrid({
             <p className="mt-6 max-w-md text-base leading-relaxed text-slate-soft">{description}</p>
           </div>
 
-          <ul className="grid gap-px overflow-hidden rounded-lg border border-hairline bg-hairline sm:grid-cols-2 lg:col-span-7 lg:grid-cols-3">
+          <ul className="grid gap-px overflow-hidden rounded-lg border border-hairline bg-hairline min-[360px]:grid-cols-2 lg:col-span-7">
             {SECTORS.map((s) => {
               const Icon = s.icon;
               return (
-                <li key={s.title} className="flex items-center gap-3 bg-white p-5">
+                <li
+                  key={s.title}
+                  className="flex flex-col items-start gap-3 bg-white p-3.5 sm:flex-row sm:items-center sm:p-5"
+                >
                   <span className="flex h-10 w-10 items-center justify-center rounded-md bg-navy/5 text-navy">
                     <Icon className="h-5 w-5" aria-hidden />
                   </span>
@@ -36,7 +39,7 @@ export function SectorsGrid({
                 </li>
               );
             })}
-            <li className="flex items-center justify-center gap-3 bg-navy p-5 text-center text-xs uppercase tracking-[0.18em] text-white/70">
+            <li className="flex items-center justify-center gap-3 bg-navy p-4 text-center text-xs font-semibold uppercase tracking-[0.12em] text-white/85 sm:p-5">
               + uw organisatie
             </li>
           </ul>

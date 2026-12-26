@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { SectionLabel } from "@/components/ui/section-label";
 import { ContactCta } from "@/components/sections/ContactCta";
-import { SERVICES } from "@/content/site";
+import { InterimServices } from "@/components/sections/InterimServices";
+import { SERVICES, SERVICES_INTRO } from "@/content/site";
 
 export const Route = createFileRoute("/diensten")({
   head: () => ({
@@ -29,35 +30,35 @@ function DienstenPage() {
   return (
     <SiteShell>
       <section className="border-b border-hairline bg-surface">
-        <div className="container-x py-16 md:py-24">
+        <div className="container-x py-12 md:py-20">
           <SectionLabel>Diensten</SectionLabel>
-          <h1 className="heading-rule mt-5 font-display text-4xl font-semibold text-navy-deep md:text-5xl">
-            Diensten voor betere ketensamenwerking
+          <h1 className="heading-rule mt-5 font-display text-4xl font-semibold text-navy-deep sm:hyphens-none md:text-5xl">
+            Onze adviesdiensten
           </h1>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-soft">
-            Van analyse tot advies, van implementatieplan tot realisatie daarvan, wij ondersteunen
-            organisaties bij het professioneel inrichten, aanjagen, doorlichten van samenwerkingen
-            in complexe ketens. Onderstaand een indruk van de (deel)diensten die wij kunnen leveren.
-          </p>
+          <div className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed md:text-lg text-slate-soft">
+            {SERVICES_INTRO.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="bg-white">
-        <div className="container-x py-20">
+        <div className="container-x section-y">
           <ul className="grid gap-px overflow-hidden rounded-lg border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
             {SERVICES.map((s, i) => {
               const Icon = s.icon;
               return (
-                <li key={s.slug} id={s.slug} className="scroll-mt-24 bg-white p-8">
+                <li key={s.slug} id={s.slug} className="scroll-mt-24 bg-white p-6 lg:p-8">
                   <div className="flex items-center gap-3">
                     <span className="inline-flex h-11 w-11 items-center justify-center rounded-md bg-navy/5 text-navy">
                       <Icon className="h-5 w-5" aria-hidden />
                     </span>
-                    <span className="font-mono text-xs text-orange">
+                    <span className="text-xs font-semibold text-orange">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                   </div>
-                  <h2 className="mt-6 min-h-14 font-display text-lg font-semibold text-navy-deep">
+                  <h2 className="mt-5 font-display text-lg leading-snug lg:min-h-14 font-semibold text-navy-deep">
                     {s.title}
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-slate-soft">{s.short}</p>
@@ -68,6 +69,7 @@ function DienstenPage() {
         </div>
       </section>
 
+      <InterimServices />
       <ContactCta />
     </SiteShell>
   );

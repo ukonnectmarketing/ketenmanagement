@@ -37,12 +37,13 @@ function KetenmetingenPage() {
   return (
     <SiteShell>
       <section className="border-b border-hairline bg-surface">
-        <div className="container-x py-16 md:py-24">
+        <div className="container-x py-12 md:py-20">
           <SectionLabel>Maturity Metingen</SectionLabel>
-          <h1 className="heading-rule mt-5 font-display text-4xl font-semibold text-navy-deep md:text-5xl">
-            Meet of u ketensamenwerking en RGS goed toepast
+          <h1 className="heading-rule mt-5 font-display text-4xl font-semibold text-navy-deep sm:hyphens-none md:text-5xl">
+            {/* Soft hyphen: "ketensamenwerking" alone is wider than a 320px screen; only phones use it. */}
+            Meet of u keten&shy;samenwerking en RGS goed toepast
           </h1>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-soft">
+          <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-soft md:text-lg">
             U plukt pas de vruchten van de implementatie van in- of externe ketensamenwerking / RGS
             als u de onderliggende principes van ketensamenwerking of RGS ook daadwerkelijk
             geïmplementeerd hebt. Daar waar ketensamenwerking meer gaat over het stroomlijnen van de
@@ -55,15 +56,15 @@ function KetenmetingenPage() {
             style={{ height: moreHeight }}
           >
             <div ref={moreRef} className="max-w-3xl space-y-4 pt-4">
-              <p className="text-lg leading-relaxed text-slate-soft">
+              <p className="text-base leading-relaxed text-slate-soft md:text-lg">
                 De mate waarin ketens volgens de principes van in- en externe ketensamenwerking zijn
                 ingericht alsook de mate waarin invulling wordt gegeven aan de principes van RGS, is
                 te meten.
               </p>
-              <p className="text-lg leading-relaxed text-slate-soft">
+              <p className="text-base leading-relaxed text-slate-soft md:text-lg">
                 Door ook nog te kijken naar de mate waarin teams vanuit de zachte kant slim zijn
-                ingericht, kunnen wij partijen voorzien van een schat aan inzichten die gebruikt
-                kunnen worden om bestaande samenwerkingsverbanden slim te laten doorstarten of
+                ingericht, voorzien wij partijen van een schat aan inzichten die gebruikt
+                worden om bestaande samenwerkingsverbanden slim te laten doorstarten of
                 richting te geven bij de start van nieuwe samenwerkingsverbanden. Dit om er voor te
                 zorgen dat er maximaal waarde wordt gerealiseerd in ambitieuze
                 samenwerkingsverbanden.
@@ -74,7 +75,7 @@ function KetenmetingenPage() {
             type="button"
             onClick={() => setExpanded((v) => !v)}
             aria-expanded={expanded}
-            className="mt-4 flex items-center gap-1.5 text-sm font-semibold text-navy-deep hover:text-orange"
+            className="-mb-3 mt-1 flex items-center gap-1.5 py-3 text-sm font-semibold text-navy-deep hover:text-orange"
           >
             {expanded ? "Lees minder" : "Lees meer"}
             <ArrowRight
@@ -86,20 +87,20 @@ function KetenmetingenPage() {
       </section>
 
       <section className="bg-white">
-        <div className="container-x py-20">
+        <div className="container-x section-y">
           <ul className="grid gap-6 md:grid-cols-2">
             {METINGEN.map((m) => (
               <li
                 key={m.code}
-                className="rounded-lg border border-hairline bg-white p-8 transition-colors hover:border-navy/30"
+                className="rounded-lg border border-hairline bg-white p-6 transition md:p-8-colors hover:border-navy/30"
               >
                 <div className="flex items-center gap-3">
-                  <span className="rounded bg-orange/10 px-2.5 py-1 font-mono text-xs font-semibold text-orange">
+                  <span className="rounded bg-orange/10 px-2.5 py-1 text-xs font-semibold text-orange">
                     {m.code}
                   </span>
                   <span className="h-px flex-1 bg-hairline" aria-hidden />
                 </div>
-                <h2 className="mt-5 font-display text-2xl font-semibold text-navy-deep">
+                <h2 className="mt-5 font-display text-xl font-semibold md:text-2xl text-navy-deep">
                   {m.title}
                 </h2>
                 <p className="mt-3 text-base leading-relaxed text-slate-soft">{m.body}</p>
@@ -108,7 +109,7 @@ function KetenmetingenPage() {
                     href={m.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-deep hover:text-orange"
+                    className="-mb-3 mt-1 inline-flex items-center gap-1.5 py-3 text-sm font-semibold text-navy-deep hover:text-orange"
                   >
                     Klik hier voor meer informatie
                     <ArrowRight className="h-4 w-4" aria-hidden />
@@ -118,7 +119,7 @@ function KetenmetingenPage() {
             ))}
           </ul>
 
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-lg bg-surface p-8">
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-lg bg-surface p-6 md:p-8">
             <p className="max-w-xl text-base text-navy-deep">
               Welke meting past bij uw organisatie en opgave? Wij adviseren u graag in een
               vrijblijvende kennismaking.

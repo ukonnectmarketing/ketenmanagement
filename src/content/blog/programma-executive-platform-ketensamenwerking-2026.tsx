@@ -69,8 +69,8 @@ export const EXECUTIVE_BIJEENKOMSTEN = [
     spreker:
       "Lezing door prof.dr. Jack van der Veen, Hoogleraar Supply Chain Management, Nyenrode Business Universiteit.",
     paragraphs: [
-      "De term Ketensamenwerking heeft het afgelopen decennium een vaste plaats gekregen in het bedrijfskundige jargon. Er moet echter tegelijkertijd worden geconstateerd dat ondanks al deze aandacht er een aanzienlijk gat zit tussen wat er volgens de theorie allemaal zou kunnen worden bereikt met meer en betere ketensamenwerking en wat er in de praktijk daadwerkelijk gebeurt.",
-      "In deze inleiding wordt teruggekeken op de lessen uit ruim 15 jaar onderzoek naar precies dit gat: waarom blijkt Ketensamenwerking zo lastig en wat kunnen we doen om Ketensamenwerking toch echt te praktiseren? En dit allemaal tegen de achtergrond dat voortgaan met traditionele interne en externe ketens eigenlijk geen optie is; de sociaal-maatschappelijke, economische, ecologische, demografische en geopolitieke ontwikkelingen nopen ons immers om de noodzakelijke transitie handen en voeten te geven.",
+      "De term Ketensamenwerking heeft het afgelopen decennium een vaste plaats gekregen in het bedrijfskundige jargon. Er moet echter tegelijkertijd worden geconstateerd dat ondanks al deze aandacht er een aanzienlijk gat zit tussen wat er volgens de theorie allemaal mogelijk is met meer en betere ketensamenwerking en wat er in de praktijk daadwerkelijk gebeurt.",
+      "In deze inleiding wordt teruggekeken op de lessen uit ruim 15 jaar onderzoek naar precies dit gat: waarom blijkt Ketensamenwerking zo lastig en hoe brengen we Ketensamenwerking toch echt in de praktijk? En dit allemaal tegen de achtergrond dat voortgaan met traditionele interne en externe ketens eigenlijk geen optie is; de sociaal-maatschappelijke, economische, ecologische, demografische en geopolitieke ontwikkelingen nopen ons immers om de noodzakelijke transitie handen en voeten te geven.",
       "In dit college neemt Jack u mee in de (on)mogelijkheden van de implementatie ketensamenwerking binnen individuele organisaties alsook in de externe keten op basis van zijn industriebrede kennis.",
     ],
     schedule: null,
@@ -130,7 +130,7 @@ export const EXECUTIVE_BIJEENKOMSTEN = [
 ];
 
 const DEELNAME_PUNTEN = [
-  "Alle lezingen kunnen zowel live alsook via internet gevolgd worden zodat iedereen kan deelnemen.",
+  "Alle lezingen zijn zowel live alsook via internet te volgen zodat iedereen kan deelnemen.",
   "Na afloop van de lezing wordt deze enkele dagen later in een afgeschermde Vimeo omgeving live gezet, zodat u de bijeenkomst ook op een ander moment nog een keer kunt bekijken.",
   "Voor de live bijeenkomst geldt dat u nog steeds 1 introducé kunt meenemen, maar dat u ook de mogelijkheid heeft de lezing via internet te volgen waarbij u maximaal 3 introducé’s kunt laten meekijken.",
   "We hebben een eigen SharePoint-omgeving voor leden ingericht waar alle hand-outs en video-opnamen zijn opgeslagen en u e.e.a. nog eens rustig kunt opzoeken en bekijken.",
@@ -149,7 +149,7 @@ export function ProgrammaExecutivePlatform2026() {
       <p className="mt-5 text-base leading-relaxed text-slate-soft">
         De onderwerpen die in het platform worden behandeld helpen de deelnemers &ldquo;concreet te
         maken&rdquo; wat nodig is om in de eigen organisatie alsook in de samenwerking met
-        ketenpartners de slag te kunnen maken naar het worden van een excellente ketenspeler.
+        ketenpartners de slag te maken naar het worden van een excellente ketenspeler.
       </p>
 
       <h2 className="mt-14 font-display text-2xl font-semibold text-navy-deep md:text-3xl">
@@ -262,7 +262,7 @@ export function ProgrammaExecutivePlatform2026() {
               {b.afgerond && (
                 <div className="mt-6 flex items-center gap-2.5 rounded-md bg-surface px-4 py-3 text-xs text-slate-soft">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-orange" aria-hidden />
-                  Deze bijeenkomst heeft al plaatsgevonden. Leden kunnen de opname terugkijken via
+                  Deze bijeenkomst heeft al plaatsgevonden. Leden kijken de opname terug via
                   de SharePoint-omgeving.
                 </div>
               )}

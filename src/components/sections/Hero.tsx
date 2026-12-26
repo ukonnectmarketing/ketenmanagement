@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Globe, GraduationCap, CheckCircle2 } from "lucide-react";
+import { ArrowRight, GraduationCap, CheckCircle2 } from "lucide-react";
 import heroImage from "@/assets/Marcel.png";
-import { SITE } from "@/content/site";
 
 export function Hero() {
   const [expanded, setExpanded] = useState(false);
@@ -27,12 +26,13 @@ export function Hero() {
         />
         <div className="blueprint-bg blueprint-drift absolute inset-0 opacity-50" aria-hidden />
       </div>
-      <div className="container-x relative grid gap-12 py-16 md:py-24 lg:grid-cols-12 lg:gap-10 lg:py-32">
+      <div className="container-x relative grid gap-10 py-10 md:gap-12 md:py-20 lg:grid-cols-12 lg:gap-10 lg:py-28">
         <div className="lg:col-span-7">
-          <h1 className="font-display text-4xl font-semibold leading-[1.05] text-navy-deep md:text-5xl lg:text-6xl">
-            Ketensamenwerking van analyse naar succesvolle implementatie.
+          <h1 className="font-display text-4xl font-semibold leading-[1.05] text-navy-deep sm:hyphens-none md:text-5xl lg:text-6xl">
+            {/* Soft hyphen: "Ketensamenwerking" alone is wider than a 320px screen; only phones use it. */}
+            Keten&shy;samenwerking van analyse naar succesvolle implementatie.
           </h1>
-          <div className="mt-7 max-w-2xl space-y-4 text-lg leading-relaxed text-slate-soft">
+          <div className="mt-7 max-w-2xl space-y-4 text-base leading-relaxed text-slate-soft md:text-lg">
             <p>
               Wij ondersteunen corporaties, bouwers en installateurs op interim of
               projectbasis bij de implementatie van Ketensamenwerking/RGS zowel binnen de eigen
@@ -48,7 +48,7 @@ export function Hero() {
                 <p>
                   Een plan dat wij graag samen met u en uw team ontwikkelen en implementeren tot dat
                   de beoogde resultaten worden bereikt. Hoe we dat doen en welke (deel)diensten we
-                  hierbij kunnen leveren leggen wij u op de rest van deze website graag uit.
+                  hierbij leveren leggen wij u op de rest van deze website graag uit.
                 </p>
                 <p>
                   Ik zou het mooi vinden als ik of mijn collega&rsquo;s u hierbij van dienst mogen
@@ -81,7 +81,7 @@ export function Hero() {
               type="button"
               onClick={() => setExpanded((v) => !v)}
               aria-expanded={expanded}
-              className="mt-4 flex items-center gap-1.5 text-sm font-semibold text-navy-deep hover:text-orange"
+              className="-mb-3 mt-1 flex items-center gap-1.5 py-3 text-sm font-semibold text-navy-deep hover:text-orange"
             >
               {expanded ? "Lees minder" : "Lees meer"}
               <ArrowRight
@@ -112,36 +112,10 @@ export function Hero() {
                 Lees publicaties
               </Link>
             </div>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-hairline pt-4">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-soft">
-                Ook van ons
-              </span>
-              <a
-                href={SITE.blog}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-navy-deep/75 transition-colors hover:text-orange"
-              >
-                <Globe className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                Kennishub
-                <ArrowUpRight className="h-3 w-3 shrink-0 opacity-50" aria-hidden />
-              </a>
-              <span className="hidden h-3 w-px bg-hairline sm:block" aria-hidden="true" />
-              <a
-                href={SITE.platform}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-navy-deep/75 transition-colors hover:text-orange"
-              >
-                <Globe className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                Platform
-                <ArrowUpRight className="h-3 w-3 shrink-0 opacity-50" aria-hidden />
-              </a>
-            </div>
           </div>
         </div>
 
-        <div className="relative lg:col-span-5">
+        <div className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
           <div className="shine-border-orange relative aspect-[4/5] overflow-hidden rounded-lg">
             <img
               src={heroImage}
@@ -154,18 +128,18 @@ export function Hero() {
               className="absolute inset-0 bg-gradient-to-t from-navy-deep/70 via-navy-deep/10 to-transparent"
               aria-hidden
             />
-            <div className="absolute bottom-5 left-5 right-5 rounded-md border border-white/15 bg-navy-deep/85 p-5 backdrop-blur">
+            <div className="absolute bottom-4 left-4 right-4 rounded-md border border-white/15 bg-navy-deep/85 p-4 sm:bottom-5 sm:left-5 sm:right-5 sm:p-5 backdrop-blur">
               <div className="flex items-start gap-3">
                 <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-orange" aria-hidden />
                 <div>
                   <div className="text-sm font-semibold text-white">
                     Ketensamenwerking Interim &amp; Advies
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-white/75">
+                  <p className="mt-1 hidden text-xs leading-relaxed text-white/75 sm:block">
                     Onafhankelijk team met wetenschappelijke diepgang. Wij ondersteunen corporaties,
                     bouwers en installateurs bij ketensamenwerking.
                   </p>
-                  <div className="mt-3 flex items-center gap-1.5 text-[11px] text-white/70">
+                  <div className="mt-2 flex items-center gap-1.5 text-[11px] sm:mt-3 text-white/70">
                     <CheckCircle2 className="h-3.5 w-3.5 text-orange" aria-hidden />
                     Wetenschappelijk én praktisch onderbouwd
                   </div>

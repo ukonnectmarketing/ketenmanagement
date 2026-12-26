@@ -2,6 +2,12 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { readKennishubPosts } from "./lib/kennishub-cache";
+import { readLinkedInPosts } from "./lib/linkedin-cache";
+
+// Start filling the caches on the first request to any page (Nitro loads this lazily).
+void readKennishubPosts();
+void readLinkedInPosts();
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;

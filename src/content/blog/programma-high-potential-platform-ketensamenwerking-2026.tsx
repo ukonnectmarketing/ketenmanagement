@@ -66,7 +66,7 @@ export const HP_BIJEENKOMSTEN = [
     spreker: "Lezing door Marcel Noordhuis & Egbert Kunst (Ketensamenwerking Interim & Advies).",
     paragraphs: [
       "Indien men met RGS aan de slag gaat, betekent dit dat men zich enerzijds richt op het optimaliseren van het keuzeproces rondom onderhoud/nieuwbouw/verduurzamen met als doelstelling de levensduurkosten (TCO) zo laag mogelijk te krijgen en de kwaliteit zo hoog mogelijk (ofwel de best mogelijke prijs/prestatie te realiseren).",
-      "Het optimaliseren van de bouwopgave betekent anderzijds dat bouwpartijen steeds professioneler met elkaar moeten (gaan) samenwerken om die opgave efficiënt en effectief te kunnen uitvoeren. De toepassing van de principes van ketensamenwerking zijn een belangrijke aanjager om de organisatie van de samenwerking binnen en tussen organisaties verder te professionaliseren.",
+      "Het optimaliseren van de bouwopgave betekent anderzijds dat bouwpartijen steeds professioneler met elkaar moeten (gaan) samenwerken om die opgave efficiënt en effectief uit te voeren. De toepassing van de principes van ketensamenwerking zijn een belangrijke aanjager om de organisatie van de samenwerking binnen en tussen organisaties verder te professionaliseren.",
       "De gedachte hierbij is dan ook dat RGS partijen twee parallelle uitdagingen hebben, enerzijds werken aan hun interne- en externe organisatieontwikkeling door de toepassing van ketensamenwerking en anderzijds steeds beter dienen te worden in het adviseren, uitvoeren en realiseren van projecten en beheren van vastgoed.",
       "In dit college nemen Egbert Kunst & Marcel Noordhuis de deelnemers mee in de (on)mogelijkheden van de implementatie ketensamenwerking/RGS binnen individuele organisaties alsook in de externe keten.",
     ],
@@ -82,8 +82,8 @@ export const HP_BIJEENKOMSTEN = [
     spreker:
       "Lezing door prof.dr. Jack van der Veen, Hoogleraar Supply Chain Management, Nyenrode Business Universiteit.",
     paragraphs: [
-      "De term Ketensamenwerking heeft het afgelopen decennium een vaste plaats gekregen in het bedrijfskundige jargon. Er moet echter tegelijkertijd worden geconstateerd dat ondanks al deze aandacht er een aanzienlijk gat zit tussen wat er volgens de theorie allemaal zou kunnen worden bereikt met meer en betere ketensamenwerking en wat er in de praktijk daadwerkelijk gebeurt.",
-      "In deze inleiding wordt teruggekeken op de lessen uit ruim 15 jaar onderzoek naar precies dit gat: waarom blijkt Ketensamenwerking zo lastig en wat kunnen we doen om Ketensamenwerking toch echt te praktiseren? En dit allemaal tegen de achtergrond dat voortgaan met traditionele interne en externe ketens eigenlijk geen optie is; de sociaal-maatschappelijke, economische, ecologische, demografische en geopolitieke ontwikkelingen nopen ons immers om de noodzakelijke transitie handen en voeten te geven.",
+      "De term Ketensamenwerking heeft het afgelopen decennium een vaste plaats gekregen in het bedrijfskundige jargon. Er moet echter tegelijkertijd worden geconstateerd dat ondanks al deze aandacht er een aanzienlijk gat zit tussen wat er volgens de theorie allemaal mogelijk is met meer en betere ketensamenwerking en wat er in de praktijk daadwerkelijk gebeurt.",
+      "In deze inleiding wordt teruggekeken op de lessen uit ruim 15 jaar onderzoek naar precies dit gat: waarom blijkt Ketensamenwerking zo lastig en hoe brengen we Ketensamenwerking toch echt in de praktijk? En dit allemaal tegen de achtergrond dat voortgaan met traditionele interne en externe ketens eigenlijk geen optie is; de sociaal-maatschappelijke, economische, ecologische, demografische en geopolitieke ontwikkelingen nopen ons immers om de noodzakelijke transitie handen en voeten te geven.",
       "In dit college neemt Jack u mee in de (on)mogelijkheden van de implementatie ketensamenwerking binnen individuele organisaties alsook in de externe keten op basis van zijn industriebrede kennis.",
     ],
     schedule: STANDARD_SCHEDULE("Jack van der Veen (Nyenrode)"),
@@ -122,7 +122,7 @@ export const HP_BIJEENKOMSTEN = [
 ];
 
 const ZEKERHEDEN = [
-  "Alle lezingen kunnen zowel live alsook via internet gevolgd worden zodat iedereen kan deelnemen.",
+  "Alle lezingen zijn zowel live alsook via internet te volgen zodat iedereen kan deelnemen.",
   "Na afloop van de lezing wordt deze enkele dagen later in een afgeschermde Vimeo omgeving live gezet, zodat u de bijeenkomst ook op een ander moment nog een keer kunt bekijken.",
   "Voor de live bijeenkomst geldt dat u 1 introducé kunt meenemen, maar dat u ook de mogelijkheid heeft de lezing via internet te volgen waarbij u maximaal 3 introducé’s kunt laten meekijken.",
   "We hebben een eigen SharePoint-omgeving voor leden ingericht waar alle hand-outs en video-opnamen zijn opgeslagen en u e.e.a. nog eens rustig kunt opzoeken en bekijken.",
@@ -141,7 +141,7 @@ export function ProgrammaHighPotentialPlatform2026() {
       </p>
       <p className="mt-5 text-base leading-relaxed text-slate-soft">
         De onderwerpen die in het platform worden behandeld helpen de deelnemers &ldquo;concreet te
-        maken&rdquo; wat nodig is om in de eigen organisatie de slag te kunnen maken naar het worden
+        maken&rdquo; wat nodig is om in de eigen organisatie de slag te maken naar het worden
         van een excellente ketenspeler en wat nodig is om de externe keten zo optimaal mogelijk te
         laten functioneren.
       </p>
@@ -251,7 +251,7 @@ export function ProgrammaHighPotentialPlatform2026() {
               {b.afgerond && (
                 <div className="mt-6 flex items-center gap-2.5 rounded-md bg-surface px-4 py-3 text-xs text-slate-soft">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-orange" aria-hidden />
-                  Deze bijeenkomst heeft al plaatsgevonden. Leden kunnen de opname terugkijken via
+                  Deze bijeenkomst heeft al plaatsgevonden. Leden kijken de opname terug via
                   de SharePoint-omgeving.
                 </div>
               )}

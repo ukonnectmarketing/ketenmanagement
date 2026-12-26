@@ -47,7 +47,7 @@ function BlogPostPage() {
   return (
     <SiteShell>
       <section className="border-b border-hairline bg-surface">
-        <div className="container-x py-16 md:py-24">
+        <div className="container-x py-12 md:py-20">
           <Link
             to="/publicaties"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-orange"

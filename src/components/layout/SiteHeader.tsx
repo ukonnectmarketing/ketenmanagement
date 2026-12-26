@@ -12,12 +12,18 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-hairline bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80">
       <TopBar />
-      <div className="flex h-20 w-full items-center justify-between gap-4 px-5 md:h-24 md:px-8">
-        <Link to="/" className="shrink-0" onClick={() => setOpen(false)}>
-          <img src={logo} alt="Ketensamenwerking Interim & Advies" className="h-14 w-auto md:h-20" />
+      <div className="flex h-16 w-full items-center justify-between gap-4 px-5 md:h-20 md:px-8">
+        {/* The wide wordmark scales down on narrow phones so the menu button stays on screen. */}
+        <Link to="/" className="min-w-0" onClick={() => setOpen(false)}>
+          <img
+            src={logo}
+            alt="Ketensamenwerking Interim & Advies"
+            className="h-auto max-h-11 w-auto max-w-full md:max-h-16"
+          />
         </Link>
 
-        <nav className="hidden lg:flex" aria-label="Hoofdnavigatie">
+        {/* Logo plus the full menu need ~1270px, so the inline menu starts at xl. */}
+        <nav className="hidden xl:flex" aria-label="Hoofdnavigatie">
           <ul className="flex items-center gap-5">
             {NAV.map((item) =>
               item.to === "/contact" ? (
@@ -49,14 +55,14 @@ export function SiteHeader() {
           type="button"
           aria-label={open ? "Menu sluiten" : "Menu openen"}
           aria-expanded={open}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-hairline text-navy lg:hidden"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-hairline text-navy xl:hidden"
           onClick={() => setOpen((v) => !v)}
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      <div className={cn("lg:hidden", open ? "block border-t border-hairline" : "hidden")}>
+      <div className={cn("xl:hidden", open ? "block border-t border-hairline" : "hidden")}>
         <nav className="container-x py-4" aria-label="Mobiele navigatie">
           <ul className="flex flex-col">
             {NAV.map((item) => (

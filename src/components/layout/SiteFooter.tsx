@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { Linkedin, Mail, Globe, BookOpen } from "lucide-react";
-import { SITE, NAV, SERVICES } from "@/content/site";
+import { Linkedin, Mail, Globe } from "lucide-react";
+import { SITE, NAV } from "@/content/site";
 
 export function SiteFooter() {
   return (
     <footer className="bg-navy-deep text-white/80">
-      <div className="container-x grid gap-12 py-16 md:grid-cols-4">
+      <div className="container-x grid gap-10 py-14 md:grid-cols-3 md:gap-12 md:py-16">
         <div>
           <div className="font-display text-lg font-semibold text-white">Ketensamenwerking</div>
           <div className="text-[11px] uppercase tracking-[0.18em] text-white/50">
@@ -24,19 +24,6 @@ export function SiteFooter() {
             <Linkedin className="h-4 w-4" aria-hidden />
             Volg ons op LinkedIn
           </a>
-        </div>
-
-        <div>
-          <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-white">Diensten</h3>
-          <ul className="mt-5 space-y-3 text-sm">
-            {SERVICES.map((s) => (
-              <li key={s.slug}>
-                <Link to="/diensten" hash={s.slug} className="text-white/65 hover:text-white">
-                  {s.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div>
@@ -63,17 +50,12 @@ export function SiteFooter() {
                 href="mailto:m.noordhuis@ketensamenwerking.nl"
                 className="inline-flex items-center gap-2 hover:text-white"
               >
-                <Mail className="h-4 w-4" aria-hidden /> m.noordhuis@ketensamenwerking.nl
-              </a>
-            </li>
-            <li>
-              <a
-                href={SITE.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:text-white"
-              >
-                <Globe className="h-4 w-4" aria-hidden /> ketensamenwerking.nl
+                <Mail className="h-4 w-4 shrink-0" aria-hidden />
+                <span className="min-w-0 [overflow-wrap:anywhere]">
+                  m.noordhuis@
+                  <wbr />
+                  ketensamenwerking.nl
+                </span>
               </a>
             </li>
             <li>
@@ -83,7 +65,12 @@ export function SiteFooter() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 hover:text-white"
               >
-                <BookOpen className="h-4 w-4" aria-hidden /> kennishub-ketensamenwerking.nl
+                <Globe className="h-4 w-4 shrink-0" aria-hidden />
+                <span className="min-w-0 [overflow-wrap:anywhere]">
+                  kennishub-keten
+                  <wbr />
+                  samenwerking.nl
+                </span>
               </a>
             </li>
           </ul>
@@ -94,7 +81,6 @@ export function SiteFooter() {
           <span>
             © {new Date().getFullYear()} {SITE.name}. Alle rechten voorbehouden.
           </span>
-          <span>dr.ing. Marcel Noordhuis · KvK-geregistreerd</span>
           <span>
             Deze website is gebouwd door{" "}
             <a

@@ -83,7 +83,7 @@ export function ImpactVanIncentivesystemenInDeBouw() {
         verbeterde veiligheidsprestaties.
       </p>
       <p className="mt-4 text-base leading-relaxed text-slate-soft">
-        Zowel monetaire als niet-monetaire incentives kunnen effectief zijn, afhankelijk van de
+        Zowel monetaire als niet-monetaire incentives zijn effectief, afhankelijk van de
         implementatie. [eprints.usm.my]
       </p>
 
@@ -95,10 +95,10 @@ export function ImpactVanIncentivesystemenInDeBouw() {
         belangrijke barrières in ontwerp en implementatie van safety incentives: onvoldoende kennis
         bij werknemers, conflicterende prestatiedoelen, gebrek aan nationale kaders of
         beleidsrichtlijnen en onvoldoende financiering of onduidelijke selectiecriteria. Deze
-        factoren kunnen het effect van incentives sterk verminderen [link.springer.com].
+        factoren verminderen het effect van incentives sterk [link.springer.com].
       </p>
       <p className="mt-4 text-base leading-relaxed text-slate-soft">
-        Daarnaast benadrukt Cheung et al. (2024) dat de resultaten van incentives gemengd kunnen
+        Daarnaast benadrukt Cheung et al. (2024) dat de resultaten van incentives gemengd
         zijn wanneer het ontwerp niet aansluit bij projectcomplexiteit of marktdynamiek.
         [isec-society.org]
       </p>
@@ -110,7 +110,7 @@ export function ImpactVanIncentivesystemenInDeBouw() {
         <strong className="font-semibold text-navy-deep">
           Succesfactoren voor effectieve incentives:
         </strong>{" "}
-        Op basis van de literatuur kunnen organisaties de impact maximaliseren door:
+        Op basis van de literatuur maximaliseren organisaties de impact door:
       </p>
       <ul className="mt-5 space-y-3">
         {SUCCESFACTOREN.map((punt, i) => (
@@ -125,9 +125,9 @@ export function ImpactVanIncentivesystemenInDeBouw() {
         Belangrijkste conclusie
       </h2>
       <p className="mt-5 text-base leading-relaxed text-slate-soft">
-        Incentivesystemen kunnen substantieel bijdragen aan betere projectprestaties, veiligheid en
+        Incentivesystemen dragen substantieel bij aan betere projectprestaties, veiligheid en
         samenwerking in de bouw, mits goed ontworpen en afgestemd op de context. Slecht ontworpen
-        systemen kunnen echter ineffectief of zelfs contraproductief zijn.
+        systemen zijn echter ineffectief of zelfs contraproductief.
       </p>
 
       <h2 className="mt-14 font-display text-2xl font-semibold text-navy-deep md:text-3xl">

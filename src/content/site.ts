@@ -28,12 +28,13 @@ export const SITE = {
   person: "dr.ing. Marcel Noordhuis",
   email: "info@ketensamenwerking.nl",
   linkedin: "https://www.linkedin.com/company/ketensamenwerking-interim-advies",
+  linkedinMarcel: "https://www.linkedin.com/in/marcelnoordhuis/",
   blog: "https://kennishub-ketensamenwerking.nl/",
   website: "https://www.ketensamenwerking.nl/",
   platform: "https://platform-ketensamenwerking.nl/",
 };
 
-// SociableKIT "LinkedIn Page Posts" iframe widget (sociablekit.com).
+// SociableKIT "LinkedIn Page Posts" widget (sociablekit.com); its feed supplies the LinkedIn posts.
 export const SOCIABLEKIT_LINKEDIN_WIDGET_ID: string = "25713279";
 
 export const NAV = [
@@ -44,6 +45,11 @@ export const NAV = [
   { to: "/publicaties", label: "Publicaties" },
   { to: "/opdrachtgevers", label: "Opdrachtgevers" },
   { to: "/contact", label: "Contact" },
+] as const;
+
+export const SERVICES_INTRO = [
+  "Van analyse tot advies, van implementatieplan tot realisatie daarvan, wij ondersteunen organisaties bij het professioneel inrichten, aanjagen, doorlichten van samenwerkingen in complexe ketens. Wij kunnen dit doen in de vorm van consultancy/advies projecten maar ook als interim-manager waarbij we (samen met uw medewerkers) actief werken bij de vormgeving en implementatie van e.e.a. Dit biedt het grote voordeel dat we hands-on kunnen sturen op de juiste implementatie van hetgeen nodig is om uw organisatie (en uw samenwerkingsverbanden) verder te brengen.",
+  "Onderstaand een indruk van de (deel)diensten die wij leveren.",
 ] as const;
 
 export const SERVICES = [
@@ -66,7 +72,7 @@ export const SERVICES = [
     icon: Handshake,
     title: "Dashboarding",
     short:
-      "Wij helpen zichtbaar en meetbaar maken dat ketensamenwerking daadwerkelijk betere prestaties oplevert op tijd, geld, kwaliteit, aantallen en duurzaamheid. Samen met onze PowerBI-partner realiseren wij een dashboarding-omgeving waarmee u en uw partners de prestaties in de samenwerking continu kunnen volgen.",
+      "Wij helpen zichtbaar en meetbaar maken dat ketensamenwerking daadwerkelijk betere prestaties oplevert op tijd, geld, kwaliteit, aantallen en duurzaamheid. Samen met onze PowerBI-partner realiseren wij een dashboarding-omgeving waarmee u en uw partners de prestaties in de samenwerking continu volgen.",
   },
   {
     slug: "evaluatie",

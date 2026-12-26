@@ -70,7 +70,7 @@ function OverOns() {
   return (
     <SiteShell>
       <section className="border-b border-hairline bg-surface">
-        <div className="container-x py-20 md:py-24">
+        <div className="container-x section-y">
           <SectionLabel>Ons team</SectionLabel>
           <h2 className="heading-rule mt-5 font-display text-3xl font-semibold md:text-4xl">
             Samen sterker in ketensamenwerking
@@ -79,7 +79,7 @@ function OverOns() {
             Voor specifieke thema&rsquo;s werken wij samen met specialisten die de aanpak van
             ketensamenwerking en RGS verder verdiepen.
           </p>
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
+          <div className="mt-8 grid gap-5 md:mt-12 md:gap-8 md:grid-cols-3">
             {team.map((member) => (
               <div
                 key={member.name}
@@ -107,13 +107,14 @@ function OverOns() {
       </section>
 
       <section className="border-b border-hairline bg-surface">
-        <div className="container-x grid gap-12 py-16 md:py-24 lg:grid-cols-12">
+        <div className="container-x grid gap-10 section-y lg:grid-cols-12">
           <div className="lg:col-span-7">
             <SectionLabel>Over ons</SectionLabel>
-            <h1 className="heading-rule mt-6 font-display text-4xl font-semibold text-navy-deep md:text-5xl">
-              Onderscheidend vermogen in ketensamenwerking en RGS
+            <h1 className="heading-rule mt-6 font-display text-4xl font-semibold text-navy-deep sm:hyphens-none md:text-5xl">
+              {/* Soft hyphen: "ketensamenwerking" alone is wider than a 320px screen; only phones use it. */}
+              Onderscheidend vermogen in keten&shy;samenwerking en RGS
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-soft">
+            <p className="mt-6 max-w-2xl text-base leading-relaxed md:text-lg text-slate-soft">
               Wat ons onderscheidt is de combinatie van wetenschappelijke diepgang en jarenlange
               praktijkervaring in complexe samenwerkingsverbanden. Waar advies vaak blijft steken in
               modellen en theorie, vertalen wij de principes van ketensamenwerking en RGS naar
@@ -139,7 +140,7 @@ function OverOns() {
             </div>
           </div>
           <div className="lg:col-span-5">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-hairline bg-navy">
+            <div className="relative aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-lg border border-hairline bg-navy">
               <img
                 src={urbanImage}
                 alt="Stedelijke skyline met bouwkranen en nieuwbouwappartementen"
@@ -154,7 +155,7 @@ function OverOns() {
       </section>
 
       <section className="bg-white">
-        <div className="container-x py-20 md:py-24">
+        <div className="container-x section-y">
           <SectionLabel>Aanpak &amp; expertise</SectionLabel>
           <h2 className="heading-rule mt-5 font-display text-3xl font-semibold md:text-4xl">
             Wetenschap én praktijk

@@ -116,6 +116,14 @@
   }
 }
 
+/* Vertical rhythm shared by all page sections. */
+@utility section-y {
+  padding-block: 3.5rem;
+  @media (min-width: 768px) {
+    padding-block: 6rem;
+  }
+}
+
 @utility section-label {
   display: inline-flex;
   align-items: center;
@@ -146,20 +154,6 @@
     linear-gradient(to right, color-mix(in oklab, var(--color-orange) 8%, transparent) 1px, transparent 1px),
     linear-gradient(to bottom, color-mix(in oklab, var(--color-orange) 8%, transparent) 1px, transparent 1px);
   background-size: 64px 64px;
-}
-
-/* Caps a tall embedded widget to a preview height, fading into the
-   surrounding section background instead of a hard cutoff. */
-@utility widget-fade-white {
-  position: relative;
-  &::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0 0;
-    height: 6rem;
-    background: linear-gradient(to bottom, transparent, var(--color-white, #fff));
-    pointer-events: none;
-  }
 }
 
 @property --shine-angle {
@@ -268,3 +262,658 @@
   }
 }
 
+/* Ecosystem carousel: the three Ketensamenwerking websites. Same component on
+   kennishub-ketensamenwerking.nl and platform-ketensamenwerking.nl; see
+   components/sections/EcosystemCarousel.tsx. */
+@layer components {
+  /* contain: the scrolling track must never widen the box around it.
+     Spacing and dividers belong to the host box on each site. */
+  .ecosystem {
+    contain: inline-size;
+    min-width: 0;
+  }
+
+  .ecosystem__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 2.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .ecosystem__heading {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .ecosystem__intro {
+    margin: 1.5rem 0 0;
+    max-width: 48rem;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--slate-soft);
+  }
+
+  .home-platform__brand {
+    margin-bottom: 0.875rem;
+  }
+
+  @media (max-width: 767px) {
+    .ecosystem__head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+      min-height: 0;
+      margin-bottom: 0.75rem;
+    }
+
+    .ecosystem__controls {
+      justify-self: end;
+    }
+  }
+
+  .ecosystem__controls {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .ecosystem__controls[hidden] {
+    display: none;
+  }
+
+  .ecosystem__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--navy-deep);
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+  }
+
+  .ecosystem__arrow svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .ecosystem__arrow:hover,
+  .ecosystem__arrow:focus-visible {
+    border-color: var(--orange);
+    color: var(--orange);
+  }
+
+  .ecosystem__arrow:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
+  }
+
+  .ecosystem__arrow[aria-disabled="true"] {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .ecosystem__arrow[aria-disabled="true"]:hover {
+    border-color: var(--hairline);
+    color: var(--navy-deep);
+  }
+
+  .ecosystem__pause {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--navy-deep);
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .ecosystem__pause:hover,
+  .ecosystem__pause:focus-visible {
+    border-color: #ff6601;
+    color: #ff6601;
+  }
+
+  .ecosystem__pause:focus-visible {
+    outline: 2px solid #ff6601;
+    outline-offset: 2px;
+  }
+
+  .ecosystem__pause-ring {
+    position: absolute;
+    inset: -3px;
+    width: calc(100% + 6px);
+    height: calc(100% + 6px);
+    pointer-events: none;
+    transform: rotate(-90deg);
+  }
+
+  .ecosystem__pause-ring-track,
+  .ecosystem__pause-ring-progress {
+    stroke-width: 2.25;
+  }
+
+  .ecosystem__pause-ring-track {
+    stroke: var(--hairline);
+  }
+
+  .ecosystem__pause-ring-progress {
+    stroke: #ff6601;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+
+  .ecosystem__pause.is-timing .ecosystem__pause-ring-progress {
+    opacity: 1;
+    animation: ecosystem-pause-ring var(--ecosystem-auto-ms, 6000ms) linear forwards;
+  }
+
+  .ecosystem__pause[aria-pressed="true"] .ecosystem__pause-ring-progress {
+    animation: none;
+    opacity: 0;
+    stroke-dashoffset: 100;
+  }
+
+  @keyframes ecosystem-pause-ring {
+    from {
+      stroke-dashoffset: 100;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ecosystem__pause.is-timing .ecosystem__pause-ring-progress {
+      animation: none;
+      opacity: 0;
+    }
+  }
+
+  .ecosystem__viewport {
+    position: relative;
+    margin-top: 0.625rem;
+  }
+
+  /* Every slide is as wide as the box. The script sets the track height to the
+     visible slide; overflow-y clips the taller ones next to it. */
+  .ecosystem__track {
+    box-sizing: border-box;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    align-items: start;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0.25rem 0.125rem 0.375rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.125rem;
+    scrollbar-width: none;
+    transition: height 0.3s ease;
+  }
+
+  .ecosystem__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ecosystem__track:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 4px;
+    border-radius: 0.875rem;
+  }
+
+  .ecosystem-slide {
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .ecosystem-card {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--hairline);
+    border-radius: 0.875rem;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(13, 26, 51, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .ecosystem-card:hover,
+  .ecosystem-card:focus-within {
+    border-color: color-mix(in oklab, var(--orange) 35%, var(--hairline));
+    box-shadow: 0 14px 30px -22px rgba(13, 26, 51, 0.45);
+  }
+
+  
+/* Editorial card: compact brand header, then intro + two info blocks + CTA. */
+.ecosystem-card__inner {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  padding: 1rem 1rem 1.125rem;
+}
+
+.ecosystem-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.ecosystem-card__emblem {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.25rem;
+  border: 1px solid var(--hairline, oklch(0.9 0.008 256));
+  border-radius: 0.625rem;
+  background: var(--surface, oklch(0.98 0.005 250));
+  object-fit: contain;
+}
+
+.ecosystem-card__brand {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.ecosystem-card__eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.ecosystem-card__name {
+  margin: 0;
+  font-family: var(--font-display, "Inter Tight", ui-sans-serif, system-ui, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  color: #002777;
+}
+
+@media (min-width: 768px) {
+  .ecosystem-card__name {
+    font-size: 0.875rem;
+  }
+}
+
+.ecosystem-card__name .is-accent {
+  color: #ff6601;
+}
+
+/* Wordmark colours per brand, measured on each brand's own live logo file
+   (median of the solid text pixels). Only the names use them; the rest of the
+   card keeps the site's own colours. */
+.ecosystem-card--kennishub .ecosystem-card__name {
+  color: #002777;
+}
+
+.ecosystem-card--kennishub .ecosystem-card__name .is-accent {
+  color: #ff6601;
+}
+
+.ecosystem-card--ketensamenwerking .ecosystem-card__name {
+  color: #002776;
+}
+
+.ecosystem-card--ketensamenwerking .ecosystem-card__name .is-accent {
+  color: #ff6602;
+}
+
+.ecosystem-card--platform .ecosystem-card__name {
+  color: #04216b;
+}
+
+.ecosystem-card--platform .ecosystem-card__name .is-accent {
+  color: #f1670e;
+}
+
+.ecosystem-card__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.875rem;
+  margin-top: 0.875rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--hairline, oklch(0.9 0.008 256));
+  min-width: 0;
+}
+
+/* Marketing line under logo — same pattern as Kennishub. */
+.ecosystem-slide__title {
+  margin: 0;
+  max-width: 42rem;
+  font-family: var(--font-display, "Inter Tight", ui-sans-serif, system-ui, sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--navy-deep, #0d1a33);
+}
+
+@media (min-width: 768px) {
+  .ecosystem-slide__title {
+    max-width: 48rem;
+    font-size: 0.9375rem;
+  }
+}
+
+.ecosystem-card__text {
+  margin: 0;
+  max-width: 42rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--slate-soft, oklch(0.5 0.02 256));
+}
+
+.ecosystem-card__blocks {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.ecosystem-card__block {
+  min-width: 0;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--hairline, oklch(0.9 0.008 256));
+  border-radius: 0.625rem;
+  background: color-mix(in srgb, var(--surface, oklch(0.98 0.005 250)) 70%, #fff);
+}
+
+.ecosystem-card__block-title {
+  margin: 0;
+  font-family: var(--font-display, "Inter Tight", ui-sans-serif, system-ui, sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--navy-deep, oklch(0.18 0.05 256));
+}
+
+.ecosystem-card__block-text {
+  margin: 0.375rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--slate-soft, oklch(0.5 0.02 256));
+}
+
+.ecosystem-card__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  max-width: 100%;
+  margin-top: auto;
+  padding: 0.5rem 0.85rem;
+  border: none;
+  border-radius: 0.375rem;
+  background: var(--orange);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+  transition: background-color 0.15s ease;
+}
+
+@media (min-width: 768px) {
+  .ecosystem-card__cta {
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+}
+
+.ecosystem-card__cta:hover,
+.ecosystem-card__cta:focus-visible {
+  background: color-mix(in oklab, var(--orange) 90%, #000);
+  color: #fff;
+}
+
+.ecosystem-card__cta:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.ecosystem-card__cta svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.ecosystem-card__cta:hover svg,
+.ecosystem-card__cta:focus-visible svg {
+  transform: translateX(2px);
+}
+
+.ecosystem-card.is-current {
+  background: #fff;
+}
+
+.ecosystem-card.is-current .ecosystem-card__block {
+  background: color-mix(in srgb, var(--surface, oklch(0.98 0.005 250)) 70%, #fff);
+}
+
+.ecosystem-card__here {
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  margin-top: auto;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--navy-deep, oklch(0.18 0.05 256));
+}
+
+.ecosystem-card__here svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--orange);
+}
+
+@container (min-width: 24rem) {
+  .ecosystem-card__inner {
+    padding: 1.125rem 1.25rem 1.25rem;
+  }
+
+  .ecosystem-card__emblem {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .ecosystem-card__text {
+    font-size: 0.875rem;
+  }
+
+  .ecosystem-card__blocks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+
+  .ecosystem-card__block-text {
+    font-size: 0.8125rem;
+  }
+}
+
+@container (min-width: 36rem) {
+  .ecosystem-card__inner {
+    padding: 1.5rem 1.75rem 1.75rem;
+  }
+
+  .ecosystem-card__header {
+    gap: 1rem;
+  }
+
+  .ecosystem-card__emblem {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
+  .ecosystem-card__name {
+    font-size: 0.875rem;
+  }
+
+  .ecosystem-card__body {
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+  }
+
+  .ecosystem-card__text {
+    max-width: 46rem;
+    font-size: 0.9375rem;
+  }
+
+  .ecosystem-card__blocks {
+    gap: 1rem;
+  }
+
+  .ecosystem-card__block {
+    padding: 0.875rem 1rem;
+  }
+
+  .ecosystem-card__block-title {
+    font-size: 0.875rem;
+  }
+}
+
+@container (max-width: 17rem) {
+  .ecosystem-card__inner {
+    padding: 0.875rem 0.75rem 0.875rem;
+  }
+
+  .ecosystem-card__header {
+    gap: 0.625rem;
+  }
+
+  .ecosystem-card__emblem {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .ecosystem-card__name {
+    font-size: 0.6875rem;
+  }
+
+  .ecosystem-card__cta {
+    align-self: start;
+    gap: 0.35rem;
+    padding-inline: 0.7rem;
+    font-size: 0.75rem;
+  }
+}
+/* Mouse and trackpad: a 40px button is comfortable; touch keeps 44px. */
+  @media (hover: hover) and (pointer: fine) {
+    .ecosystem-card__cta {
+      min-height: 2.5rem;
+      padding-block: 0.5625rem;
+    }
+
+    .ecosystem-card__here {
+      min-height: 2.5rem;
+    }
+  }
+
+  .ecosystem__dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+  }
+
+  .ecosystem__dots[hidden] {
+    display: none;
+  }
+
+  /* 24px hit area around an 8px dot; the current slide's dot widens. */
+  .ecosystem__dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+
+  .ecosystem__dot::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--hairline);
+    transition: width 0.2s ease, background-color 0.2s ease;
+  }
+
+  .ecosystem__dot:hover::before {
+    background: color-mix(in oklab, var(--orange) 45%, var(--hairline));
+  }
+
+  .ecosystem__dot[aria-current="true"]::before {
+    width: 1.25rem;
+    background: var(--orange);
+  }
+
+  .ecosystem__dot:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 0;
+    border-radius: 999px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ecosystem__arrow,
+    .ecosystem__track,
+    .ecosystem__dot::before,
+    .ecosystem-card,
+    .ecosystem-card__cta,
+    .ecosystem-card__cta svg {
+      transition: none;
+    }
+
+    .ecosystem-card__cta:hover svg,
+    .ecosystem-card__cta:focus-visible svg {
+      transform: none;
+    }
+  }
+}

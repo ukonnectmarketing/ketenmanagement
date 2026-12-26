@@ -110,9 +110,9 @@ const PUBLICATIONS = [
         <p>
           In de afgelopen jaren zien we steeds meer opdrachtgevers en opdrachtnemers die zich
           realiseren dat het aangaan van strategische samenwerking gebaseerd op de principes van
-          ketensamenwerking, de oplossing zou kunnen zijn om de steeds complexere vraagstukken
-          rondom o.a. de verduurzaming te kunnen managen, waardoor faalkosten kunnen worden
-          voorkomen en de prijs/prestatie in de samenwerking structureel kan worden verbeterd.
+          ketensamenwerking, de oplossing is om de steeds complexere vraagstukken rondom o.a. de
+          verduurzaming te managen, waardoor faalkosten worden voorkomen en de prijs/prestatie in de
+          samenwerking structureel kan worden verbeterd.
         </p>
         <p>
           Een van de achterliggende gedachten achter excellent samenwerken in multidisciplinaire
@@ -230,7 +230,7 @@ const PUBLICATIONS = [
 
 const COLLAPSED_HEIGHT = "4.5rem";
 
-function PublicationCard({ pub }: { pub: (typeof PUBLICATIONS)[number] }) {
+function PublicationCard({ pub, swipe }: { pub: (typeof PUBLICATIONS)[number]; swipe: boolean }) {
   const [expanded, setExpanded] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
   const [maxHeight, setMaxHeight] = useState<string>(COLLAPSED_HEIGHT);
@@ -241,8 +241,12 @@ function PublicationCard({ pub }: { pub: (typeof PUBLICATIONS)[number] }) {
   }, [expanded]);
 
   return (
-    <li className="flex min-w-0 flex-col rounded-lg border border-hairline bg-white p-6">
-      <span className="inline-flex w-fit rounded bg-orange/10 px-2.5 py-1 font-mono text-xs font-semibold text-orange">
+    <li
+      className={`flex min-w-0 flex-col rounded-lg border border-hairline bg-white p-5 sm:last:odd:col-span-2 md:p-6 ${
+        swipe ? "w-[86%] shrink-0 snap-start sm:w-auto" : ""
+      }`}
+    >
+      <span className="inline-flex w-fit rounded bg-orange/10 px-2.5 py-1 text-xs font-semibold text-orange">
         {pub.date}
       </span>
       <h3 className="mt-4 break-words font-display text-lg font-semibold text-navy-deep">
@@ -271,7 +275,7 @@ function PublicationCard({ pub }: { pub: (typeof PUBLICATIONS)[number] }) {
         type="button"
         onClick={() => setExpanded((v) => !v)}
         aria-expanded={expanded}
-        className="mt-4 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-navy hover:text-orange"
+        className="-mb-3 mt-1 inline-flex w-fit items-center gap-1.5 py-3 text-sm font-semibold text-navy hover:text-orange"
       >
         {expanded ? "Lees minder" : "Lees meer"}
         <ArrowRight
@@ -283,10 +287,11 @@ function PublicationCard({ pub }: { pub: (typeof PUBLICATIONS)[number] }) {
   );
 }
 
-export function OwnPublications() {
+/** `swipe`: on phones the cards form one swipeable row instead of a long stack. */
+export function OwnPublications({ swipe = false }: { swipe?: boolean }) {
   return (
     <section className="bg-white">
-      <div className="container-x py-20 md:py-28">
+      <div className="container-x section-y">
         <div className="max-w-2xl">
           <SectionLabel>Publicaties</SectionLabel>
           <h2 className="heading-rule mt-5 font-display text-3xl font-semibold md:text-4xl">
@@ -298,9 +303,15 @@ export function OwnPublications() {
           </p>
         </div>
 
-        <ul className="mt-14 grid gap-6 sm:grid-cols-2">
+        <ul
+          className={`mt-8 gap-4 sm:grid sm:grid-cols-2 sm:gap-6 md:mt-12 ${
+            swipe
+              ? "-mx-5 flex snap-x snap-mandatory scroll-px-5 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+              : "grid"
+          }`}
+        >
           {PUBLICATIONS.map((p) => (
-            <PublicationCard key={p.title} pub={p} />
+            <PublicationCard key={p.title} pub={p} swipe={swipe} />
           ))}
         </ul>
       </div>
