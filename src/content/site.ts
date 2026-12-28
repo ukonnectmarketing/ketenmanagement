@@ -3,6 +3,7 @@ import executivePlatformCover from "@/assets/Kasteel-de-Vanenburg-f9343613f36fd5
 import incentiveSystemsCover from "@/assets/incentive_pexels-pixabay-355948.jpg";
 import carefosLogo from "@/assets/Klanten/Carefos v2.avif";
 import deWoonmensenLogo from "@/assets/Klanten/De-Woonmensen-logo-2.avif";
+import elkienLogo from "@/assets/Klanten/elkien.png";
 import talenLogo from "@/assets/Klanten/Talen.avif";
 import trivireLogo from "@/assets/Klanten/a3ff2d_178694f25786430983043ef38cfbdca4~mv2.avif";
 import kleurrijkWonenLogo from "@/assets/Klanten/a3ff2d_2702ca0232d84cfb87363e8152c098eb~mv2.avif";
@@ -118,6 +119,7 @@ export const SECTORS = [
 export const CLIENT_LOGOS = [
   { name: "CAREFOS", src: carefosLogo },
   { name: "de Woonmensen", src: deWoonmensenLogo },
+  { name: "Elkien", src: elkienLogo },
   { name: "Talen", src: talenLogo },
   { name: "Trivire", src: trivireLogo },
   { name: "Kleurrijk Wonen", src: kleurrijkWonenLogo },

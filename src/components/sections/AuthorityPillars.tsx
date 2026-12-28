@@ -47,7 +47,7 @@ export function AuthorityPillars() {
                   +
                 </div>
                 <p className="text-sm leading-6 text-white/85 sm:mt-3 sm:leading-relaxed">
-                  Onafhankelijk, integer en gericht op duurzame, meetbare resultaten in de keten.
+                  Onafhankelijk, integer en gericht op duurzame resultaten in de keten.
                 </p>
               </li>
             </div>
