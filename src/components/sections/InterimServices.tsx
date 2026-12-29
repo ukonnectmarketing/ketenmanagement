@@ -100,17 +100,43 @@ const TOPICS: { title: string; body: ReactNode }[] = [
   },
 ];
 
+// Two stacks of two, so opening a topic only moves the topics below it in the same column.
+const TOPIC_COLUMNS = [TOPICS.slice(0, 2), TOPICS.slice(2)];
+
 export function InterimServices() {
   return (
-    <section id="interim-management" className="scroll-mt-24 bg-white">
+    <section id="interim-diensten" className="scroll-mt-16 bg-white md:scroll-mt-20">
+      {/* Previous anchor of this section: keeps links that were already shared working. */}
+      <span id="interim-management" className="block scroll-mt-16 md:scroll-mt-20" aria-hidden />
       <div className="container-x section-y">
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-5">
-            <SectionLabel>Interim-management</SectionLabel>
-            <h2 className="heading-rule mt-5 font-display text-3xl font-semibold md:text-4xl">
-              Onze interim-management diensten
-            </h2>
-            <div className="mt-8 flex items-center gap-4">
+        <SectionLabel>Interim-management</SectionLabel>
+        <h2 className="heading-rule mt-5 font-display text-3xl font-semibold md:text-4xl">
+          Onze interim-management diensten
+        </h2>
+
+        <div className="mt-8 grid gap-10 md:mt-10 lg:grid-cols-[5fr_7fr] lg:gap-14">
+          <div>
+            <div className="space-y-4 text-base leading-relaxed text-slate-soft">
+              <p className="text-lg leading-relaxed text-navy-deep">
+                Om vanuit een goed onderbouwde theoretische basis te komen tot praktische
+                succesvolle invulling is het ook mogelijk onze interim-management diensten in te
+                huren.
+              </p>
+              <p>
+                Hierbij ontwikkelen we niet alleen samen het implementatieplan maar zorgen wij er
+                samen met u, ook voor dat deze wordt uitgevoerd zoals deze bedoeld is. We zien
+                namelijk nog te vaak, dat dergelijke plannen na de contractondertekening in een lade
+                verdwijnen en alle aandacht uitgaat naar de bouwopgave maar niet naar de uitvoering
+                van het implementatieprogramma Ketensamenwerking/RGS. Met als gevolg dat partijen
+                niet tot de prestatiedoorbraken komen die mogelijk zijn door de implementatie van
+                Ketensamenwerking/RGS. Marcel Noordhuis kan u als interim kwartiermaker of
+                programmamanager helpen daar wel voldoende en blijvende aandacht aan te geven.
+              </p>
+            </div>
+          </div>
+
+          <div className="relative border-t border-hairline pt-8 lg:border-t-0 lg:pt-0 lg:before:absolute lg:before:inset-y-0 lg:before:-left-7 lg:before:w-px lg:before:bg-hairline">
+            <div className="flex items-center gap-4">
               <img
                 src={marcelImage}
                 alt=""
@@ -132,21 +158,6 @@ export function InterimServices() {
             </div>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-slate-soft">
               <p>
-                Om vanuit een goed onderbouwde theoretische basis te komen tot praktische
-                succesvolle invulling is het ook mogelijk onze interim-management diensten in te
-                huren.
-              </p>
-              <p>
-                Hierbij ontwikkelen we niet alleen samen het implementatieplan maar zorgen wij er
-                samen met u, ook voor dat deze wordt uitgevoerd zoals deze bedoeld is. We zien
-                namelijk nog te vaak, dat dergelijke plannen na de contractondertekening in een lade
-                verdwijnen en alle aandacht uitgaat naar de bouwopgave maar niet naar de uitvoering
-                van het implementatieprogramma Ketensamenwerking/RGS. Met als gevolg dat partijen
-                niet tot de prestatiedoorbraken komen die mogelijk zijn door de implementatie van
-                Ketensamenwerking/RGS. Marcel Noordhuis kan u als interim kwartiermaker of
-                programmamanager helpen daar wel voldoende en blijvende aandacht aan te geven.
-              </p>
-              <p>
                 Hij is een ervaren interimmanager die gedurende zijn loopbaan met name binnen
                 woningcorporaties, bouw- en installatiebedrijven leiding heeft gegeven aan
                 omvangrijke verbeterprogramma&apos;s waarin organisatieontwikkeling,
@@ -162,13 +173,27 @@ export function InterimServices() {
                 verbeteringen te realiseren.
               </p>
             </div>
+            <a
+              href={SITE.linkedinMarcel}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 flex items-center justify-center gap-2 rounded-md border border-navy/20 bg-white px-5 py-3 text-sm font-semibold text-navy-deep transition-colors hover:border-navy sm:inline-flex"
+            >
+              Bekijk het LinkedIn-profiel van Marcel
+              <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </a>
           </div>
+        </div>
 
-          <div className="lg:col-span-7">
-            {/* Native details: the full copy is in the HTML and opens without JavaScript. */}
-            <div className="divide-y divide-hairline border-y border-hairline">
-              {TOPICS.map((topic, index) => (
-                <details key={topic.title} open={index === 0} className="group">
+        {/* Native details: the full copy is in the HTML and opens without JavaScript. */}
+        <div className="mt-10 border-t border-hairline md:mt-14 lg:grid lg:grid-cols-[5fr_7fr] lg:items-start lg:gap-x-14">
+          {TOPIC_COLUMNS.map((topics) => (
+            <div
+              key={topics[0].title}
+              className="divide-y divide-hairline border-b border-hairline"
+            >
+              {topics.map((topic) => (
+                <details key={topic.title} className="group">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 md:py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
                     <h3 className="font-display text-base font-semibold leading-snug text-navy-deep group-hover:text-navy md:text-lg">
                       {topic.title}
@@ -178,22 +203,13 @@ export function InterimServices() {
                       aria-hidden
                     />
                   </summary>
-                  <div className="space-y-4 pb-7 text-base leading-relaxed text-slate-soft lg:pr-10">
+                  <div className="space-y-4 pb-7 text-base leading-relaxed text-slate-soft">
                     {topic.body}
                   </div>
                 </details>
               ))}
             </div>
-            <a
-              href={SITE.linkedinMarcel}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 flex items-center justify-center sm:inline-flex md:mt-8 gap-2 rounded-md border border-navy/20 bg-white px-5 py-3 text-sm font-semibold text-navy-deep transition-colors hover:border-navy"
-            >
-              Bekijk het LinkedIn-profiel van Marcel
-              <ArrowUpRight className="h-4 w-4" aria-hidden />
-            </a>
-          </div>
+          ))}
         </div>
       </div>
     </section>

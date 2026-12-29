@@ -105,7 +105,8 @@ export function LinkedInFeed({
   tone?: "white" | "surface";
 }) {
   const trackRef = useRef<HTMLUListElement>(null);
-  const [edges, setEdges] = useState({ start: true, end: true });
+  // Start with the arrows in the HTML: adding them later pushes #interim-diensten down mid-scroll.
+  const [edges, setEdges] = useState({ start: true, end: false });
 
   useEffect(() => {
     const track = trackRef.current;
